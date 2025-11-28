@@ -3,15 +3,21 @@ package kr.soft.study.api;
 import jakarta.servlet.http.HttpServletRequest;
 import kr.soft.study.dto.BoardDTO;
 import kr.soft.study.dto.MemberDTO;
+import kr.soft.study.service.MemberService;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Slf4j
 @RestController
 public class MemberController {
 
-    private static final Logger log = LoggerFactory.getLogger(MemberController.class);
+    @Autowired
+    private MemberService memberService;
+
 
     @GetMapping("/")
     public void print() {
@@ -62,5 +68,10 @@ public class MemberController {
         member.setUserId(id);
 
         return member;
+    }
+
+    @GetMapping("/test")
+    public void test() {
+        memberService.testConnection();
     }
 }
